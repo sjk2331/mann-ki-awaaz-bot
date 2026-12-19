@@ -1,0 +1,131 @@
+# Series definitions. To add a series to the weekly plan, set enabled: true
+# and use its id in config.yaml under "week".
+geeta:
+  enabled: true
+  name: "Geeta Se Zindagi Tak"
+  name_hi: "गीता से ज़िंदगी तक"
+  has_shlok: true
+  voice: "hi-IN-MadhurNeural"
+  rate: "-10%"
+  pitch: "-4Hz"
+  accent: "#FF9933"
+  hashtags: ["#bhagavadgita", "#geeta", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
+  visual_queries: ["sunrise mountains mist", "temple diya morning", "river sunrise", "lotus water"]
+  brief: >
+    Connect ONE supplied Gita verse to a modern everyday problem (given as the angle).
+    Mood: calm, warm, quietly strong. The hook states the modern problem in a few words.
+    The meaning line restates the supplied meaning simply and ties it to the angle.
+    The shayari (4 lines) is an original emotional reflection on that problem.
+    The closer is one short, strong line the viewer can carry through the day.
+
+baje12:
+  enabled: true
+  name: "12 Baje Ki Baatein"
+  name_hi: "12 बजे की बातें"
+  has_shlok: false
+  voice: "hi-IN-MadhurNeural"
+  rate: "-16%"
+  pitch: "-6Hz"
+  accent: "#E7B64A"
+  hashtags: ["#hindishayari", "#12bajekibatein", "#latenightthoughts", "#mannkiawaaz", "#dilkibaat"]
+  visual_queries: ["rain window night", "empty road night", "city lights night rain", "moon clouds night", "candle dark room"]
+  brief: >
+    Late-night, intimate and quiet: heartbreak, loneliness, overthinking, missing someone.
+    Hook = a private thought one cannot say out loud. Shayari = 4 slow lines, one thought per line.
+    The closer MUST be a gentle comfort line ("tum akele nahi ho" style, but fresh each time).
+  topics:
+    - "message likha aur mita diya"
+    - "purani chat dobara padhna"
+    - "raat ko uski yaad"
+    - "sab ke beech akela mehsoos karna"
+    - "jo kehna tha kabhi keh nahi paye"
+    - "ek tarfa pyaar ki khamoshi"
+    - "overthinking aur neend na aana"
+    - "bina bataye chale jana"
+    - "dost jo ab bas naam ke dost hain"
+    - "khud ko sambhalna jab koi na dekhe"
+    - "purani tasveer aur purani baatein"
+    - "waqt ke saath badal gaye rishte"
+
+papa:
+  enabled: true
+  name: "Papa Kabhi Kehte Nahi"
+  name_hi: "पापा कभी कहते नहीं"
+  has_shlok: false
+  voice: "hi-IN-MadhurNeural"
+  rate: "-12%"
+  pitch: "-4Hz"
+  accent: "#FFB347"
+  hashtags: ["#papa", "#fatherlove", "#hindishayari", "#mannkiawaaz", "#familyemotions"]
+  visual_queries: ["father walking sunset silhouette", "old man tea evening", "worn shoes road", "family home evening light", "man looking window"]
+  brief: >
+    Father's silent sacrifices, men's unspoken pressure, family responsibility, parents ageing.
+    Respectful, warm, never blaming. Hook = a quiet fact about what fathers never say.
+    Shayari = 4 lines with a concrete image (shoes, scooter, glasses, salary day).
+    The closer MUST be a gentle call to action: call, hug or thank him today.
+  topics:
+    - "ghise hue joote, bina shikayat"
+    - "pehli tareekh ko salary aur zimmedariyan"
+    - "bachon ki fees ke liye apne sapne taal dena"
+    - "papa ka thakaan chhupana"
+    - "chasma, purani ghadi aur purana scooter"
+    - "papa jo kabhi 'I love you' nahi bolte"
+    - "bete ki naukri ki chinta jo kabhi dikhai nahi dete"
+    - "papa ka budhapa aur hamari vyastata"
+
+middle_class:
+  enabled: false
+  name: "Middle Class Diaries"
+  name_hi: "मिडिल क्लास डायरीज़"
+  has_shlok: false
+  voice: "hi-IN-MadhurNeural"
+  rate: "-8%"
+  pitch: "-2Hz"
+  accent: "#FF9933"
+  hashtags: ["#middleclass", "#emi", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
+  visual_queries: ["city commuters morning", "office window evening", "train station evening", "coins table close"]
+  brief: >
+    Salary, EMI, family responsibility and postponed dreams. Relatable, a little wry, ends with dignity or a small win.
+    Hook example style: a specific, funny-sad truth about month-end.
+  topics:
+    - "emi ki taareekh aur sapne ka postpone"
+    - "mahine ke aakhri hafte ki ginti"
+    - "festival bonus ka plan jo kabhi poora nahi hota"
+    - "gharwalon ke liye bachat, apne liye kuch nahi"
+
+adhuri:
+  enabled: false
+  name: "Adhuri Mohabbat"
+  name_hi: "अधूरी मोहब्बत"
+  has_shlok: false
+  voice: "hi-IN-SwaraNeural"
+  rate: "-12%"
+  pitch: "-2Hz"
+  accent: "#E0505F"
+  hashtags: ["#adhurimohabbat", "#hindishayari", "#love", "#mannkiawaaz", "#dilkibaat"]
+  visual_queries: ["rain window evening", "two cups tea table", "empty bench park", "train leaving platform"]
+  brief: >
+    Incomplete love stories and what they teach. Wistful, never bitter, ends with a lesson or acceptance.
+  topics:
+    - "jo mila nahi par yaad rehta hai"
+    - "ek tarfa muhabbat ka sabak"
+    - "door hone par bhi dua"
+
+nine_to_five:
+  enabled: false
+  name: "9 to 5 Zindagi"
+  name_hi: "9 टू 5 ज़िंदगी"
+  has_shlok: false
+  voice: "hi-IN-MadhurNeural"
+  rate: "-8%"
+  pitch: "-2Hz"
+  accent: "#FF9933"
+  hashtags: ["#corporatelife", "#9to5", "#hindiquotes", "#mannkiawaaz", "#officelife"]
+  visual_queries: ["office night city window", "laptop late night", "metro morning rush", "coffee desk morning"]
+  brief: >
+    Corporate struggles, office politics, work pressure, work-life balance. Wry but kind. End with perspective.
+  topics:
+    - "office politics mein shaant rehna"
+    - "kaam ka bojh aur ghar ki yaad"
+    - "appraisal ka intezaar"
+    - "weekend ka intezaar"
