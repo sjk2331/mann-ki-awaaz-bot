@@ -72,7 +72,8 @@ def synthesize(segments, series, workdir):
     parts = [f"[{k}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay={int(st*1000)}|{int(st*1000)}[a{k}]"
              for k, (_, st) in enumerate(clips)]
     labels = "".join(f"[a{k}]" for k in range(n)) + f"[{n}:a]"
-    parts.append(f"{labels}amix=inputs={n+1}:normalize=0:duration=longest[out]")
+    parts.append(f"{labels}amix=inputs={n+1}:normalize=0:duration=longest[mix]")
+    parts.append("[mix]bass=g=3:f=140[out]")   # warmer, deeper voice
     cmd += ["-filter_complex", ";".join(parts), "-map", "[out]", "-t", str(total), str(wav)]
     run(cmd)
     return wav, timeline, total, speech_end, notes
