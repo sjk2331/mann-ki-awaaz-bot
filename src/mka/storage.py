@@ -2,6 +2,11 @@
 from .util import env
 
 
+def configured():
+    """True only when every Cloudflare R2 value is set."""
+    return all(env(k) for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET", "R2_PUBLIC_URL"))
+
+
 def _client():
     import boto3
     acct = env("R2_ACCOUNT_ID")

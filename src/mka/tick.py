@@ -48,9 +48,14 @@ def build_and_send(cfg, state, tg, item, feedback=None, offline=False):
     workdir = OUT / f"{item['key']}-v{ver}"
     video, dur, notes = pipeline.make_video(cfg, state, script, workdir)
     r2_key, url = None, None
-    if not offline or env("R2_BUCKET"):
+    if storage.configured():
         r2_key = f"{item['key']}-v{ver}.mp4"
         url = storage.upload(video, r2_key)
+    elif not dry_run():
+        raise RuntimeError("Cloudflare R2 is not fully set up (needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, "
+                           "R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL). Needed before real posting.")
+    else:
+        log.info("R2 not configured - dry run, skipping upload")
     hook = script["segments"][0]["text"]
     cap = (f"🎬 {script['series_name']} • {item['slot']} • posts {when_str(cfg, item)}\n"
            + ("⚠️ Backup voice was used (Edge TTS failed) - listen carefully.\n" if notes.get("fallback_voice") else "")
