@@ -11,6 +11,18 @@
    "slot": "night",
    "status": "gen_failed",
    "version": 1
+  },
+  "2026-12-20-night": {
+   "date": "2026-12-20",
+   "error": "R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL must be set",
+   "gen_attempts": 1,
+   "key": "2026-12-20-night",
+   "post_attempts": 0,
+   "scheduled_at": "2026-12-20T22:30:00+05:30",
+   "series": "papa",
+   "slot": "night",
+   "status": "gen_failed",
+   "version": 1
   }
  },
  "msg_map": {},
