@@ -14,18 +14,70 @@
   },
   "2026-12-20-night": {
    "date": "2026-12-20",
-   "error": "R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_URL must be set",
-   "gen_attempts": 1,
+   "duration": 34.71,
+   "error": null,
+   "gen_attempts": 2,
    "key": "2026-12-20-night",
+   "notes": {
+    "background": "generated"
+   },
    "post_attempts": 0,
+   "r2_key": null,
    "scheduled_at": "2026-12-20T22:30:00+05:30",
+   "script": {
+    "caption": "पापा कभी कहते नहीं, पर सब सहते हैं 🕉️\nइसे अपने पापा को भेजो ❤️\n\n#papa #fatherlove #hindishayari #mannkiawaaz #familyemotions",
+    "name_hi": "पापा कभी कहते नहीं",
+    "segments": [
+     {
+      "kind": "hook",
+      "text": "पापा ने कभी नहीं कहा कि वो थक गए हैं।",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "पापा के जूते घिस गए, पर शिकायत नहीं की,",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "हमारी फ़ीस भरते रहे, अपनी ज़रूरत नहीं की।",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "जिसने हर ख़्वाहिश हमारी पूरी की चुपचाप,",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "उसने अपने लिए कभी कोई ख़्वाहिश नहीं की।",
+      "voiced": true
+     },
+     {
+      "kind": "closer",
+      "text": "आज उन्हें एक कॉल ज़रूर करना।",
+      "voiced": true
+     }
+    ],
+    "series": "papa",
+    "series_name": "Papa Kabhi Kehte Nahi",
+    "verse_id": null,
+    "visual_queries": [
+     "father walking sunset silhouette",
+     "worn shoes road"
+    ]
+   },
    "series": "papa",
    "slot": "night",
-   "status": "gen_failed",
-   "version": 1
+   "status": "pending",
+   "tg_message_id": 6,
+   "version": 2,
+   "video_url": null
   }
  },
- "msg_map": {},
+ "msg_map": {
+  "6": "2026-12-20-night"
+ },
  "notes": {},
  "telegram_offset": 0,
  "used": {
