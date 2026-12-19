@@ -1,0 +1,71 @@
+name: tick
+
+on:
+  schedule:
+    # Every 15 minutes. Free for PUBLIC repos. For a PRIVATE repo change to "*/30 * * * *"
+    # (private repos only get 2,000 free minutes a month).
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      generate_now:
+        description: "Make videos right now (for testing)"
+        type: choice
+        options: [none, morning, night, both]
+        default: none
+      date:
+        description: "Which day the test videos are for"
+        type: choice
+        options: [today, tomorrow]
+        default: today
+      offline:
+        description: "Use built-in sample scripts (no Claude cost)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mka-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run the bot
+        env:
+          PYTHONPATH: src
+          DRY_RUN: ${{ vars.DRY_RUN }}
+          IG_TOKEN_ISSUED: ${{ vars.IG_TOKEN_ISSUED }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.generate_now }}" != "" ] && [ "${{ github.event.inputs.generate_now }}" != "none" ]; then
+            ARGS="--generate-now ${{ github.event.inputs.generate_now }} --date ${{ github.event.inputs.date }}"
+          fi
+          if [ "${{ github.event.inputs.offline }}" = "true" ]; then
+            ARGS="$ARGS --offline"
+          fi
+          python -m mka $ARGS
