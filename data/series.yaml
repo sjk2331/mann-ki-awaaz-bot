@@ -7,7 +7,7 @@ geeta:
   has_shlok: true
   voice: "hi-IN-MadhurNeural"
   rate: "-10%"
-  pitch: "-4Hz"
+  pitch: "-12Hz"
   accent: "#FF9933"
   hashtags: ["#bhagavadgita", "#geeta", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
   visual_queries: ["sunrise mountains mist", "temple diya morning", "river sunrise", "lotus water"]
@@ -25,7 +25,7 @@ baje12:
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
   rate: "-16%"
-  pitch: "-6Hz"
+  pitch: "-12Hz"
   accent: "#E7B64A"
   hashtags: ["#hindishayari", "#12bajekibatein", "#latenightthoughts", "#mannkiawaaz", "#dilkibaat"]
   visual_queries: ["rain window night", "empty road night", "city lights night rain", "moon clouds night", "candle dark room"]
@@ -54,7 +54,7 @@ papa:
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
   rate: "-12%"
-  pitch: "-4Hz"
+  pitch: "-12Hz"
   accent: "#FFB347"
   hashtags: ["#papa", "#fatherlove", "#hindishayari", "#mannkiawaaz", "#familyemotions"]
   visual_queries: ["father walking sunset silhouette", "old man tea evening", "worn shoes road", "family home evening light", "man looking window"]
@@ -80,7 +80,7 @@ middle_class:
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
   rate: "-8%"
-  pitch: "-2Hz"
+  pitch: "-12Hz"
   accent: "#FF9933"
   hashtags: ["#middleclass", "#emi", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
   visual_queries: ["city commuters morning", "office window evening", "train station evening", "coins table close"]
@@ -118,7 +118,7 @@ nine_to_five:
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
   rate: "-8%"
-  pitch: "-2Hz"
+  pitch: "-12Hz"
   accent: "#FF9933"
   hashtags: ["#corporatelife", "#9to5", "#hindiquotes", "#mannkiawaaz", "#officelife"]
   visual_queries: ["office night city window", "laptop late night", "metro morning rush", "coffee desk morning"]
