@@ -16,7 +16,7 @@
    "date": "2026-12-20",
    "duration": 34.71,
    "error": null,
-   "gen_attempts": 2,
+   "gen_attempts": 3,
    "key": "2026-12-20-night",
    "notes": {
     "background": "generated"
@@ -70,13 +70,14 @@
    "series": "papa",
    "slot": "night",
    "status": "pending",
-   "tg_message_id": 6,
-   "version": 2,
+   "tg_message_id": 7,
+   "version": 3,
    "video_url": null
   }
  },
  "msg_map": {
-  "6": "2026-12-20-night"
+  "6": "2026-12-20-night",
+  "7": "2026-12-20-night"
  },
  "notes": {},
  "telegram_offset": 0,
