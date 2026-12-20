@@ -79,48 +79,50 @@
   },
   "2026-12-20-night": {
    "date": "2026-12-20",
-   "duration": 34.71,
+   "duration": 32.43,
    "error": null,
-   "gen_attempts": 3,
+   "gen_attempts": 4,
    "key": "2026-12-20-night",
    "notes": {
-    "background": "generated"
+    "background": "generated",
+    "fallback_voice": true,
+    "voice_engine": "edge"
    },
    "post_attempts": 0,
    "r2_key": null,
    "scheduled_at": "2026-12-20T22:30:00+05:30",
    "script": {
-    "caption": "पापा कभी कहते नहीं, पर सब सहते हैं 🕉️\nइसे अपने पापा को भेजो ❤️\n\n#papa #fatherlove #hindishayari #mannkiawaaz #familyemotions",
+    "caption": "पापा कभी कहते नहीं… पर सब सह लेते हैं। 🤍\nTag someone who needs to call their father today. ❤\n#emotionalshayari #fathersacrifice #reelsindia\n\n#PapaKabhiKehteNahi #MannKiAwaaz #fatherlove #papa #hindishayari",
     "name_hi": "पापा कभी कहते नहीं",
     "segments": [
      {
       "kind": "hook",
-      "text": "पापा ने कभी नहीं कहा कि वो थक गए हैं।",
+      "text": "पापा ने कभी नहीं कहा कि वो थक गए हैं…",
       "voiced": true
      },
      {
       "kind": "line",
-      "text": "पापा के जूते घिस गए, पर शिकायत नहीं की,",
+      "text": "पुराने जूतों में भी, वो मुस्कुरा के चलते रहे…",
       "voiced": true
      },
      {
       "kind": "line",
-      "text": "हमारी फ़ीस भरते रहे, अपनी ज़रूरत नहीं की।",
+      "text": "हमारे नए सपनों के लिए, अपने ख़्वाब बदलते रहे।",
       "voiced": true
      },
      {
       "kind": "line",
-      "text": "जिसने हर ख़्वाहिश हमारी पूरी की चुपचाप,",
+      "text": "जेब ख़ाली थी, पर कभी \"ना\" नहीं कहा…",
       "voiced": true
      },
      {
       "kind": "line",
-      "text": "उसने अपने लिए कभी कोई ख़्वाहिश नहीं की।",
+      "text": "हर ज़िद पूरी की, बस अपना दर्द चुप रहा।",
       "voiced": true
      },
      {
       "kind": "closer",
-      "text": "आज उन्हें एक कॉल ज़रूर करना।",
+      "text": "पापा कभी कहते नहीं… पर उनकी ख़ामोशी में, सबसे ज़्यादा प्यार होता है। आज उन्हें एक कॉल कर लो।",
       "voiced": true
      }
     ],
@@ -129,19 +131,21 @@
     "verse_id": null,
     "visual_queries": [
      "father walking sunset silhouette",
-     "worn shoes road"
+     "worn shoes road",
+     "old man tea evening"
     ]
    },
    "series": "papa",
    "slot": "night",
    "status": "pending",
-   "tg_message_id": 7,
-   "version": 3,
+   "tg_message_id": 18,
+   "version": 4,
    "video_url": null
   }
  },
  "msg_map": {
   "17": "2026-12-20-morning",
+  "18": "2026-12-20-night",
   "6": "2026-12-20-night",
   "7": "2026-12-20-night"
  },
