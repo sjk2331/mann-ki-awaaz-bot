@@ -1,0 +1,34 @@
+# Mann ki Awaaz - main settings. Times are in the timezone below.
+timezone: Asia/Kolkata
+
+# Tomorrow's videos are made at this time each evening and sent to you on Telegram.
+generate_at: "19:00"
+
+# When each video is posted (only if you approved it before this time).
+slots:
+  morning: "08:00"
+  night: "21:30"
+
+# A video approved up to this many hours after its slot time is still posted.
+late_grace_hours: 3
+
+handle: "@mannkiawaaz.in"
+brand_name_hi: "मन की आवाज़"
+brand_tagline_hi: "गीता की रोशनी, दिल की आवाज़"
+
+# Which series runs in which slot (see data/series.yaml for the series ids).
+week:
+  mon: {morning: geeta, night: baje12}
+  tue: {morning: geeta, night: baje12}
+  wed: {morning: geeta, night: baje12}
+  thu: {morning: geeta, night: baje12}
+  fri: {morning: geeta, night: baje12}
+  sat: {morning: geeta, night: baje12}
+  sun: {morning: papa,  night: papa}
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  font: "Noto Sans Devanagari"
+  music_volume: 0.16
