@@ -72,17 +72,7 @@ def _eleven_headers():
     return {"xi-api-key": env("ELEVENLABS_API_KEY"), "Content-Type": "application/json"}
 
 
-def _eleven_add_library_voice(voice_id, owner_id, name):
-    """Copy a Voice Library voice into 'My Voices' so the API can use it."""
-    key = env("ELEVENLABS_API_KEY")
-    r = requests.post(f"{ELEVEN_API}/voices/add/{owner_id}/{voice_id}", headers=_eleven_headers(),
-                      json={"new_name": f"MKA {name}"[:60]}, timeout=60)
-    if r.status_code >= 400:
-        raise RuntimeError(mask(f"elevenlabs add voice: HTTP {r.status_code} {r.text[:200]}", key))
-
-
 def _eleven(text, series, out, voice_id=None, prev_text=None, next_text=None):
-    key = env("ELEVENLABS_API_KEY")
     voice_id = voice_id or _eleven_voice(series)
     body = {
         "text": text,
@@ -103,7 +93,7 @@ def _eleven(text, series, out, voice_id=None, prev_text=None, next_text=None):
     r = requests.post(f"{ELEVEN_API}/text-to-speech/{voice_id}", params={"output_format": "mp3_44100_128"},
                       headers=_eleven_headers(), json=body, timeout=90)
     if r.status_code >= 400 or len(r.content) < 1500:
-        raise RuntimeError(mask(f"elevenlabs tts: HTTP {r.status_code} {r.text[:300]}", key))
+        raise RuntimeError("elevenlabs tts: " + (_eleven_err(r) if r.status_code >= 400 else "empty audio"))
     Path(out).write_bytes(r.content)
 
 
@@ -218,51 +208,93 @@ def sample_voices(workdir, voices=None):
     return out
 
 
-def _eleven_find_voices(limit=8):
-    """Deep / calm male Hindi voices from the ElevenLabs Voice Library, most used first."""
-    key = env("ELEVENLABS_API_KEY")
+def _eleven_err(r):
+    """Short readable ElevenLabs error, e.g. 'HTTP 402 payment_required: Free users cannot use library voices via the API'."""
+    try:
+        d = r.json().get("detail", r.json())
+        if isinstance(d, dict):
+            d = f"{d.get('status') or d.get('code') or ''}: {d.get('message') or d}"
+    except Exception:
+        d = r.text[:200]
+    return mask(f"HTTP {r.status_code} {str(d)[:220]}", env("ELEVENLABS_API_KEY"))
+
+
+def _eleven_library_voices(limit, errors):
+    """Deep / calm male Hindi voices from the public Voice Library, most used first."""
     found, seen = [], set()
-    queries = [{"search": "deep"}, {"descriptives": "deep"}, {"search": "calm"}, {"search": "narrat"}, {}]
-    for q in queries:
+    for q in [{"search": "deep"}, {"descriptives": "deep"}, {"search": "calm"}, {"search": "narrat"}, {}]:
         params = {"language": "hi", "gender": "male", "page_size": 30, "sort": "usage_character_count_1y", **q}
         try:
             r = requests.get(f"{ELEVEN_API}/shared-voices", headers=_eleven_headers(), params=params, timeout=60)
-            r.raise_for_status()
-            voices = r.json().get("voices", [])
         except Exception as e:  # noqa
-            log.warning("voice library search %s failed: %s", q, mask(str(e)[:200], key))
+            errors.append(f"voice library search: {mask(str(e)[:150], env('ELEVENLABS_API_KEY'))}")
             continue
-        for v in voices:
-            if v["voice_id"] in seen:
-                continue
-            seen.add(v["voice_id"])
-            found.append(v)
-            if len(found) >= limit:
-                return found
+        if r.status_code >= 400:
+            errors.append(f"voice library search: {_eleven_err(r)}")
+            break
+        for v in r.json().get("voices", []):
+            if v["voice_id"] not in seen:
+                seen.add(v["voice_id"])
+                found.append({**v, "source": "library"})
+                if len(found) >= limit:
+                    return found
     return found
 
 
+def _eleven_account_voices(errors):
+    """The account's own voices plus ElevenLabs' built-in voices (usable on every plan). Deep male ones first."""
+    try:
+        r = requests.get(f"{ELEVEN_API}/voices", headers=_eleven_headers(), timeout=60)
+    except Exception as e:  # noqa
+        errors.append(f"my voices list: {mask(str(e)[:150], env('ELEVENLABS_API_KEY'))}")
+        return []
+    if r.status_code >= 400:
+        errors.append(f"my voices list: {_eleven_err(r)}")
+        return []
+    out = []
+    for v in r.json().get("voices", []):
+        labels = v.get("labels") or {}
+        text = " ".join([v.get("name", ""), v.get("description") or "", *map(str, labels.values())]).lower()
+        if labels.get("gender", "male") != "male":
+            continue
+        score = (("deep" in text) * 3 + ("hindi" in text or labels.get("language") == "hi" or "indian" in text) * 4
+                 + ("calm" in text or "narrat" in text or "warm" in text) + (v.get("category") != "premade") * 2)
+        out.append((score, {**v, "source": "mine" if v.get("category") != "premade" else "built-in"}))
+    out.sort(key=lambda x: -x[0])
+    return [v for _, v in out]
+
+
 def eleven_sample_voices(workdir, limit=8):
-    """Speak the same shayari with several deep male Hindi ElevenLabs voices so you can choose by ear.
-    Returns [(label, voice_id, path)]."""
+    """Speak the same shayari with several deep male ElevenLabs voices so you can choose by ear.
+    Returns ([(label, voice_id, path)], [error strings])."""
     if not env("ELEVENLABS_API_KEY"):
         raise RuntimeError("ELEVENLABS_API_KEY is not set")
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     series = {"eleven_speed": 0.9}
-    out = []
-    for v in _eleven_find_voices(limit):
-        vid, name = v["voice_id"], v.get("name", "voice")
-        path = workdir / f"eleven_{vid}.mp3"
-        try:
+    out, errors = [], []
+
+    def try_voices(voices, want):
+        made = 0
+        for v in voices:
+            if made >= want:
+                break
+            vid, name = v["voice_id"], v.get("name", "voice")
+            path = workdir / f"eleven_{vid}.mp3"
             try:
                 _eleven(SAMPLE_TEXT, series, path, voice_id=vid)
-            except RuntimeError:
-                # Library voices sometimes have to be added to "My Voices" first.
-                _eleven_add_library_voice(vid, v.get("public_owner_id"), name)
-                _eleven(SAMPLE_TEXT, series, path, voice_id=vid)
-            desc = (v.get("description") or "").strip().replace("\n", " ")[:120]
-            out.append((f"{name}" + (f" - {desc}" if desc else ""), vid, path))
-        except Exception as e:  # noqa
-            log.warning("eleven voice %s failed: %s", name, str(e)[:200])
-    return out
+            except Exception as e:  # noqa
+                msg = str(e).replace("elevenlabs tts: ", "")[:220]
+                errors.append(f"{v['source']} voice '{name}': {msg}")
+                log.warning("eleven voice %s failed: %s", name, msg)
+                if len(errors) >= 3 and made == 0 and v["source"] == "library":
+                    break       # the same error each time (e.g. plan does not allow library voices) - stop spending
+                continue
+            desc = (v.get("description") or "").strip().replace("\n", " ")[:100]
+            out.append((f"{name} ({v['source']})" + (f" - {desc}" if desc else ""), vid, path))
+            made += 1
+
+    try_voices(_eleven_library_voices(limit, errors), limit)
+    if len(out) < 4:     # library voices missing or blocked: use the account's own and built-in voices
+        try_voices(_eleven_account_voices(errors), 6)
+    return out, errors

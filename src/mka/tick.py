@@ -302,10 +302,12 @@ def main(argv=None):
     log.info("tick at %s (dry_run=%s)", now.isoformat(), dry_run())
     try:
         if a.voice_samples and env("ELEVENLABS_API_KEY"):
-            samples = tts.eleven_sample_voices(OUT / "voice_samples")
+            samples, errors = tts.eleven_sample_voices(OUT / "voice_samples")
+            if errors:
+                uniq = list(dict.fromkeys(errors))[:4]
+                tg.send_text("⚠️ ElevenLabs said:\n" + "\n".join(f"• {e}" for e in uniq))
             if not samples:
-                tg.send_text("⚠️ No ElevenLabs voice samples could be made. Check the ELEVENLABS_API_KEY secret "
-                             "and that the account has credits.")
+                tg.send_text("⚠️ No ElevenLabs voice samples could be made (reason above).")
                 return
             for i, (label, vid, path) in enumerate(samples, 1):
                 tg.send_audio(path, f"🎙 {i}. {label}\nvoice id: {vid}", title=f"{i}. {label.split(' - ')[0]}")
