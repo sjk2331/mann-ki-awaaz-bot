@@ -12,6 +12,71 @@
    "status": "gen_failed",
    "version": 1
   },
+  "2026-12-20-morning": {
+   "date": "2026-12-20",
+   "duration": 32.43,
+   "error": null,
+   "gen_attempts": 1,
+   "key": "2026-12-20-morning",
+   "notes": {
+    "background": "generated",
+    "fallback_voice": true,
+    "voice_engine": "edge"
+   },
+   "post_attempts": 0,
+   "r2_key": null,
+   "scheduled_at": "2026-12-20T08:00:00+05:30",
+   "script": {
+    "caption": "पापा कभी कहते नहीं… पर सब सह लेते हैं। 🤍\nTag someone who needs to call their father today. ❤\n#emotionalshayari #fathersacrifice #reelsindia\n\n#PapaKabhiKehteNahi #MannKiAwaaz #fatherlove #papa #hindishayari",
+    "name_hi": "पापा कभी कहते नहीं",
+    "segments": [
+     {
+      "kind": "hook",
+      "text": "पापा ने कभी नहीं कहा कि वो थक गए हैं…",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "पुराने जूतों में भी, वो मुस्कुरा के चलते रहे…",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "हमारे नए सपनों के लिए, अपने ख़्वाब बदलते रहे।",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "जेब ख़ाली थी, पर कभी \"ना\" नहीं कहा…",
+      "voiced": true
+     },
+     {
+      "kind": "line",
+      "text": "हर ज़िद पूरी की, बस अपना दर्द चुप रहा।",
+      "voiced": true
+     },
+     {
+      "kind": "closer",
+      "text": "पापा कभी कहते नहीं… पर उनकी ख़ामोशी में, सबसे ज़्यादा प्यार होता है। आज उन्हें एक कॉल कर लो।",
+      "voiced": true
+     }
+    ],
+    "series": "papa",
+    "series_name": "Papa Kabhi Kehte Nahi",
+    "verse_id": null,
+    "visual_queries": [
+     "father walking sunset silhouette",
+     "worn shoes road",
+     "old man tea evening"
+    ]
+   },
+   "series": "papa",
+   "slot": "morning",
+   "status": "pending",
+   "tg_message_id": 17,
+   "version": 1,
+   "video_url": null
+  },
   "2026-12-20-night": {
    "date": "2026-12-20",
    "duration": 34.71,
@@ -76,6 +141,7 @@
   }
  },
  "msg_map": {
+  "17": "2026-12-20-morning",
   "6": "2026-12-20-night",
   "7": "2026-12-20-night"
  },
