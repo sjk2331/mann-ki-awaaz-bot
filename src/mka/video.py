@@ -56,7 +56,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 
     segs = script["segments"]
     for seg, tl in zip(segs, timeline):
-        s, e = tl["start"], tl["end"] + 0.35
+        s, e = tl["start"], tl["end"] + min(0.35, max(0.05, tl.get("gap", 0.5) - 0.05))
         k = seg["kind"]
         if k == "hook":
             add(s, e, "Hook", seg["text"])

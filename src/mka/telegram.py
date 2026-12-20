@@ -40,6 +40,13 @@ class Telegram:
         with open(path, "rb") as fh:
             return self._post("sendVideo", d, files={"video": fh}, timeout=300)
 
+    def send_audio(self, path, caption, title=None):
+        d = {"chat_id": self.chat_id, "caption": caption[:900]}
+        if title:
+            d["title"] = title
+        with open(path, "rb") as fh:
+            return self._post("sendAudio", d, files={"audio": fh}, timeout=120)
+
     def get_updates(self, offset):
         return self._post("getUpdates", {"offset": offset, "timeout": 0,
                                          "allowed_updates": json.dumps(["message", "callback_query"])})

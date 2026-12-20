@@ -7,7 +7,7 @@ import traceback
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, instagram, pipeline, scriptgen, storage
+from . import config, instagram, pipeline, scriptgen, storage, tts
 from . import state as st
 from .telegram import Telegram, buttons_for
 from .util import ROOT, dry_run, ensure_system_deps, env, log, now_local
@@ -58,7 +58,7 @@ def build_and_send(cfg, state, tg, item, feedback=None, offline=False):
         log.info("R2 not configured - dry run, skipping upload")
     hook = script["segments"][0]["text"]
     cap = (f"🎬 {script['series_name']} • {item['slot']} • posts {when_str(cfg, item)}\n"
-           + ("⚠️ Backup voice was used (Edge TTS failed) - listen carefully.\n" if notes.get("fallback_voice") else "")
+           + (f"⚠️ Backup voice was used ({notes.get('voice_engine')}) - listen carefully.\n" if notes.get("fallback_voice") else "")
            + f"\nHook: {hook}\n\n{script['caption'][:420]}\n\n"
            "Tap a button, or reply to this video with notes (e.g. \"make the hook softer\").")
     msg = tg.send_video(video, cap, buttons_for(item["key"], ver), duration=dur)
@@ -293,6 +293,7 @@ def main(argv=None):
     ap.add_argument("--generate-now", choices=["morning", "night", "both"], help="make videos right now (for testing)")
     ap.add_argument("--date", choices=["today", "tomorrow"], default="today")
     ap.add_argument("--offline", action="store_true", help="use the built-in sample scripts instead of calling Claude")
+    ap.add_argument("--voice-samples", action="store_true", help="send voice samples to Telegram so you can pick one")
     a = ap.parse_args(argv)
     cfg = config.load()
     state = st.load()
@@ -300,6 +301,25 @@ def main(argv=None):
     now = now_local(cfg)
     log.info("tick at %s (dry_run=%s)", now.isoformat(), dry_run())
     try:
+        if a.voice_samples and env("ELEVENLABS_API_KEY"):
+            samples = tts.eleven_sample_voices(OUT / "voice_samples")
+            if not samples:
+                tg.send_text("⚠️ No ElevenLabs voice samples could be made. Check the ELEVENLABS_API_KEY secret "
+                             "and that the account has credits.")
+                return
+            for i, (label, vid, path) in enumerate(samples, 1):
+                tg.send_audio(path, f"🎙 {i}. {label}\nvoice id: {vid}", title=f"{i}. {label.split(' - ')[0]}")
+            tg.send_text("🎙 Those are the ElevenLabs voice samples. To use one: GitHub repo → Settings → "
+                         "Secrets and variables → Actions → Variables → New variable, name ELEVEN_VOICE_ID, "
+                         "value = that sample's voice id.")
+            return
+        if a.voice_samples:
+            samples = tts.sample_voices(OUT / "voice_samples")
+            for name, path in samples:
+                tg.send_audio(path, f"🎙 {name.replace('hi-IN-', '')}", title=name.replace("hi-IN-", ""))
+            tg.send_text("🎙 Those are the voice samples. Tell me which name sounds best (for example Chirp3-HD-Charon). "
+                         "Then set it as google_voice in data/series.yaml.")
+            return
         if a.generate_now:
             d = now.date() if a.date == "today" else (now + timedelta(days=1)).date()
             slots = SLOTS if a.generate_now == "both" else (a.generate_now,)
