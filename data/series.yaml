@@ -1,3 +1,8 @@
+# Voice: when the ELEVENLABS_API_KEY secret and the ELEVEN_VOICE_ID variable are set in GitHub,
+# every male-voice series uses that ElevenLabs voice. A series can use its own with  eleven_voice: "<voice id>".
+# Optional per series: eleven_speed (0.7-1.2, default 0.9), eleven_stability (default 0.45), eleven_style (default 0.25).
+# Without ElevenLabs the bot falls back to Google (google_voice), then the free Edge voice.
+#
 # Series definitions. To add a series to the weekly plan, set enabled: true
 # and use its id in config.yaml under "week".
 geeta:
@@ -6,8 +11,10 @@ geeta:
   name_hi: "गीता से ज़िंदगी तक"
   has_shlok: true
   voice: "hi-IN-MadhurNeural"
-  rate: "-10%"
-  pitch: "-12Hz"
+  rate: "-6%"
+  pitch: "-8Hz"
+  google_voice: "hi-IN-Chirp3-HD-Charon"
+  google_rate: 0.92
   accent: "#FF9933"
   hashtags: ["#bhagavadgita", "#geeta", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
   visual_queries: ["sunrise mountains mist", "temple diya morning", "river sunrise", "lotus water"]
@@ -24,8 +31,10 @@ baje12:
   name_hi: "12 बजे की बातें"
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
-  rate: "-16%"
-  pitch: "-12Hz"
+  rate: "-6%"
+  pitch: "-8Hz"
+  google_voice: "hi-IN-Chirp3-HD-Charon"
+  google_rate: 0.92
   accent: "#E7B64A"
   hashtags: ["#hindishayari", "#12bajekibatein", "#latenightthoughts", "#mannkiawaaz", "#dilkibaat"]
   visual_queries: ["rain window night", "empty road night", "city lights night rain", "moon clouds night", "candle dark room"]
@@ -53,8 +62,10 @@ papa:
   name_hi: "पापा कभी कहते नहीं"
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
-  rate: "-12%"
-  pitch: "-12Hz"
+  rate: "-6%"
+  pitch: "-8Hz"
+  google_voice: "hi-IN-Chirp3-HD-Charon"
+  google_rate: 0.92
   accent: "#FFB347"
   hashtags: ["#papa", "#fatherlove", "#hindishayari", "#mannkiawaaz", "#familyemotions"]
   visual_queries: ["father walking sunset silhouette", "old man tea evening", "worn shoes road", "family home evening light", "man looking window"]
@@ -79,8 +90,10 @@ middle_class:
   name_hi: "मिडिल क्लास डायरीज़"
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
-  rate: "-8%"
-  pitch: "-12Hz"
+  rate: "-6%"
+  pitch: "-8Hz"
+  google_voice: "hi-IN-Chirp3-HD-Charon"
+  google_rate: 0.92
   accent: "#FF9933"
   hashtags: ["#middleclass", "#emi", "#hindiquotes", "#mannkiawaaz", "#zindagi"]
   visual_queries: ["city commuters morning", "office window evening", "train station evening", "coins table close"]
@@ -98,9 +111,12 @@ adhuri:
   name: "Adhuri Mohabbat"
   name_hi: "अधूरी मोहब्बत"
   has_shlok: false
+  voice_gender: female        # set eleven_voice below to a female ElevenLabs voice id to use ElevenLabs here
   voice: "hi-IN-SwaraNeural"
   rate: "-12%"
   pitch: "-2Hz"
+  google_voice: "hi-IN-Chirp3-HD-Kore"
+  google_rate: 0.92
   accent: "#E0505F"
   hashtags: ["#adhurimohabbat", "#hindishayari", "#love", "#mannkiawaaz", "#dilkibaat"]
   visual_queries: ["rain window evening", "two cups tea table", "empty bench park", "train leaving platform"]
@@ -117,8 +133,10 @@ nine_to_five:
   name_hi: "9 टू 5 ज़िंदगी"
   has_shlok: false
   voice: "hi-IN-MadhurNeural"
-  rate: "-8%"
-  pitch: "-12Hz"
+  rate: "-6%"
+  pitch: "-8Hz"
+  google_voice: "hi-IN-Chirp3-HD-Charon"
+  google_rate: 0.92
   accent: "#FF9933"
   hashtags: ["#corporatelife", "#9to5", "#hindiquotes", "#mannkiawaaz", "#officelife"]
   visual_queries: ["office night city window", "laptop late night", "metro morning rush", "coffee desk morning"]
