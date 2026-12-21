@@ -165,6 +165,18 @@
    "slot": "night",
    "status": "gen_failed",
    "version": 1
+  },
+  "2026-12-22-morning": {
+   "date": "2026-12-22",
+   "error": "could not produce an approved script: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits from $5: https://platform.claude.com/buy_credits (request_id: req_011CiF9Prp",
+   "gen_attempts": 1,
+   "key": "2026-12-22-morning",
+   "post_attempts": 0,
+   "scheduled_at": "2026-12-22T08:00:00+05:30",
+   "series": "geeta",
+   "slot": "morning",
+   "status": "gen_failed",
+   "version": 1
   }
  },
  "msg_map": {
