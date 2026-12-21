@@ -1,54 +1,6 @@
 {
   "geeta": [
     {
-      "verse_id": "2.47",
-      "hook": "मेहनत की, पर नतीजा नहीं मिला? तो ये सुनो।",
-      "meaning_line": "तुम्हारा हक़ सिर्फ़ कोशिश पर है, नतीजे पर नहीं।",
-      "shayari": [
-        "कोशिशें मेरी थीं, किस्मत की मर्ज़ी और थी,",
-        "जो हाथ में था, वो मैंने पूरा किया।",
-        "नतीजे पर मेरा बस कहाँ चलता है,",
-        "मैं चलता रहा, यही मेरा फ़ैसला।"
-      ],
-      "closer": "आज फिर कर्म करो। फल की फ़िक्र कल पर छोड़ दो।",
-      "caption": "नतीजा हाथ में नहीं, कोशिश हाथ में है 🕉️\nइसे उसे भेजो जो आज हिम्मत हार रहा है।",
-      "hashtags": [
-        "#bhagavadgita",
-        "#geeta",
-        "#hindiquotes",
-        "#mannkiawaaz",
-        "#zindagi"
-      ],
-      "visual_queries": [
-        "sunrise mountains mist",
-        "runner morning road"
-      ]
-    },
-    {
-      "verse_id": "2.14",
-      "hook": "दिल टूटा है? ये दर्द हमेशा नहीं रहेगा।",
-      "meaning_line": "सुख और दुख दोनों आते-जाते हैं, ये टिकते नहीं।",
-      "shayari": [
-        "आज जो चुभ रहा है, कल बस एक याद होगा,",
-        "जो रात भारी है, उसके बाद सवेरा होगा।",
-        "ये दर्द भी मौसम की तरह आएगा और जाएगा,",
-        "तू बस टिका रह, वक़्त ख़ुद मरहम बन जाएगा।"
-      ],
-      "closer": "आज की रात बस गुज़ार लो।",
-      "caption": "ये भी गुज़र जाएगा 🌅\nउसे भेजो जिसे आज इसकी ज़रूरत है।",
-      "hashtags": [
-        "#bhagavadgita",
-        "#heartbreak",
-        "#hindishayari",
-        "#mannkiawaaz",
-        "#healing"
-      ],
-      "visual_queries": [
-        "sunrise clouds",
-        "river sunrise"
-      ]
-    },
-    {
       "verse_id": "6.5",
       "hook": "जब कोई साथ न दे, तब क्या करें?",
       "meaning_line": "ख़ुद को ख़ुद ही उठाओ। इंसान ख़ुद का सबसे बड़ा दोस्त भी है और दुश्मन भी।",
@@ -59,7 +11,7 @@
         "बस ख़ुद पर यक़ीन करना बाक़ी था।"
       ],
       "closer": "आज ख़ुद के दोस्त बन जाओ।",
-      "caption": "ख़ुद पर यक़ीन से बड़ा सहारा कोई नहीं 🕉️",
+      "caption": "ख़ुद पर यक़ीन से बड़ा सहारा कोई नहीं 🕉️\nWhen no one stands by you, stand by yourself. 🤍",
       "hashtags": [
         "#bhagavadgita",
         "#selflove",
@@ -70,6 +22,22 @@
       "visual_queries": [
         "mountain climber sunrise",
         "lone tree sunrise"
+      ],
+      "english": {
+        "hook": "What do you do when no one stands by you?",
+        "meaning": "Lift yourself up. You are your own best friend, and your own worst enemy.",
+        "shayari": [
+          "I kept looking for support at every door,",
+          "in the end I found it, on the other side of the mirror.",
+          "The one who fell was me, and the one who lifted me was me too,",
+          "all that was left was to believe in myself."
+        ],
+        "closer": "Today, become your own friend."
+      },
+      "scenes": [
+        "Early morning, the young man sits alone on a bench at an empty bus stop, phone in hand with no new messages, a small roadside shrine with a lit diya beside him, soft sunrise light",
+        "In his small rented room, the young man looks at his own reflection in a simple wall mirror, his reflection gently smiling back at him, warm morning light through the window",
+        "On a rooftop at sunrise, the young man stands up straight with a calm, confident smile, city waking up behind him, birds in the orange sky"
       ]
     }
   ],
@@ -94,7 +62,12 @@
       "visual_queries": [
         "rain window night",
         "empty road night"
-      ]
+      ],
+      "verse_id": "2.14",
+      "meaning_line": "गीता कहती है, सुख और दुख आते-जाते हैं, ये रात भी बीत जाएगी।",
+      "english": {
+        "hook": "At midnight, you miss most the one who isn't here."
+      }
     }
   ],
   "papa": [
@@ -119,7 +92,25 @@
         "father walking sunset silhouette",
         "worn shoes road",
         "old man tea evening"
-      ]
+      ],
+      "verse_id": "2.47",
+      "meaning_line": "पापा ने हमेशा बस अपना कर्म किया, बदले में कभी कुछ नहीं माँगा।",
+      "scenes": [
+        "Late evening in a small simple home, the father sits alone on the edge of a bed rubbing his tired shoulder; the young man watches quietly from the doorway; a small diya glows on a shelf",
+        "Morning on a dusty lane, the father walks to work in old worn-out shoes with a small smile, the young man in the background holding a new school bag the father bought him",
+        "Night, the young man sits on his bed holding his phone to his ear, smiling with teary eyes, warm lamp light"
+      ],
+      "english": {
+        "hook": "Papa never said he was tired…",
+        "meaning": "Papa just did his duty, and never asked for anything in return.",
+        "shayari": [
+          "Even in old shoes, he kept walking with a smile…",
+          "For our new dreams, he kept changing his own.",
+          "His pockets were empty, yet he never said \"no\"…",
+          "He fulfilled every wish, and kept his pain silent."
+        ],
+        "closer": "Papa never says it… but his silence holds the most love. Call him today."
+      }
     }
   ]
 }
