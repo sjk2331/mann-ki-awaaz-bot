@@ -225,6 +225,18 @@
    "slot": "morning",
    "status": "gen_failed",
    "version": 1
+  },
+  "2026-12-24-night": {
+   "date": "2026-12-24",
+   "error": "could not produce an approved script: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits from $5: https://platform.claude.com/buy_credits (request_id: req_011CiK1GmL",
+   "gen_attempts": 1,
+   "key": "2026-12-24-night",
+   "post_attempts": 0,
+   "scheduled_at": "2026-12-24T21:30:00+05:30",
+   "series": "baje12",
+   "slot": "night",
+   "status": "gen_failed",
+   "version": 1
   }
  },
  "msg_map": {
